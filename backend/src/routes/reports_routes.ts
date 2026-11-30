@@ -10,6 +10,7 @@ export class ReportsRoutes {
         router.get('/:id/status', reportController.getReportStatus);
         router.get('/user/:userId', reportController.getReportsByUserId);
         router.post('/', reportController.createReport)
+        router.patch('/:id/route', reportController.routeReport);
 
         return router;
     }

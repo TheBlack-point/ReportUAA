@@ -3,6 +3,7 @@ import { Report, Reporter, User, Location, Area, PhotoEvidence } from '../models
 import type { CreateReportDto } from '../dto/CreateReportDto.ts';
 import { validateCreateReportDto } from '../dto/CreateReportDto.ts'
 import { ClassificationService } from '../services/ClassificationService.ts';
+import { RoutingService } from '../services/RoutingService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -101,4 +102,21 @@ export class ReportController {
       return res.status(500).json({ message: 'No se pudo registrar el reporte' });
     }
     }
+
+  //US-005: route report to responsible department
+  public async routeReport(req: Request, res: Response){
+    try{
+      const id = Number(req.params['id']);
+      const result = await RoutingService.routeReport(id);
+
+      if(!result.ok){
+        return res.status(404).json({ message: result.message });
+      }
+
+      return res.status(200).json(result);
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo canalizar el reporte' });
+    }
+  }
 }
