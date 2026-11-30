@@ -13,7 +13,7 @@ export class ReportsRoutes {
         router.post('/', reportController.createReport);
         router.get('/:id/details', reportController.getReportDetails);
         router.patch('/:id/observations', reportController.registerObservation);
-
+        router.patch('/:id/start-service', reportController.startService);
         return router;
     }
 }

@@ -195,4 +195,32 @@ export class ReportController {
       return res.status(500).json({ message: 'Error al registrar las observaciones', error });
     }
   }
+
+  //US-017: start report service
+  public async startService(req: Request, res: Response){
+    try{
+      const id = Number(req.params['id']);
+      const report = await Report.findByPk(id);
+
+      if(!report){
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      if(!report.fk_idTechnician){
+        return res.status(400).json({ message: 'El reporte no tiene un técnico asignado' });
+      }
+
+      if(report.status !== 'Pendiente'){
+        return res.status(400).json({ message: `El reporte ya está ${report.status}` });
+      }
+
+      report.status = 'En Proceso';
+      await report.save();
+
+      return res.status(200).json({ message: 'Servicio iniciado', idReport: report.idReport, status: report.status });
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
+    }
+  }
 }
