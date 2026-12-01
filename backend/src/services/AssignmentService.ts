@@ -14,7 +14,7 @@ export class AssignmentService {
             throw new Error('Ténico no encontrado');
         }
 
-        await report.update({ fk_idThecnician: technicianId});
+        await report.update({ fk_idTechnician: technicianId});
 
         return;
     }
@@ -36,7 +36,7 @@ export class AssignmentService {
             throw new Error('Técnico ya asignado al reporte');
         }
 
-        await report.update({ fk_idThecnician: technicianId});
+        await report.update({ fk_idTechnician: technicianId});
 
         return;
     }

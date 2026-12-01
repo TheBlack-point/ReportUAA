@@ -4,6 +4,8 @@ import type { CreateReportDto } from '../dto/CreateReportDto.ts';
 import { validateCreateReportDto } from '../dto/CreateReportDto.ts';
 import type { RegisterObservationDto } from '../dto/RegisterObservationDto.ts';
 import { validateRegisterObservationDto } from '../dto/RegisterObservationDto.ts';
+import type { ReassignAreaDto } from '../dto/ReassignAreaDto.ts';
+import { validateReassignAreaDto } from '../dto/ReassignAreaDto.ts';
 import { ClassificationService } from '../services/ClassificationService.ts';
 import { AssignmentService } from '../services/AssignmentService.ts';
 import { RoutingService } from '../services/RoutingService.ts';
@@ -239,7 +241,57 @@ export class ReportController {
     }
   }
 
-  
+  // US-014: Reassign Report Department
+  public async reassignArea(req: Request, res: Response) {
+    try {
+      const id = Number(req.params['id']);
+      if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: 'ID de reporte inválido' });
+      }
+
+      const errors = validateReassignAreaDto(req.body);
+      if (errors.length > 0) {
+        return res.status(400).json({ message: 'Datos inválidos', errors });
+      }
+
+      const { areaId }: ReassignAreaDto = req.body;
+
+      const report = await Report.findByPk(id);
+      if (!report) {
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      if (report.status === 'Resuelto') {
+        return res.status(400).json({ message: 'No se puede reasignar un reporte resuelto' });
+      }
+
+      const newArea = await Area.findByPk(areaId);
+      if (!newArea) {
+        return res.status(404).json({ message: 'El área no existe' });
+      }
+
+      if (report.fk_idArea === newArea.idArea) {
+        return res.status(400).json({ message: 'El reporte ya pertenece a esa área' });
+      }
+
+      const previousArea = await Area.findByPk(report.fk_idArea);
+
+      // The previous technician belongs to the old area, so the new area must assign a new one
+      await report.update({ fk_idArea: newArea.idArea, fk_idTechnician: null });
+
+      return res.status(200).json({
+        message: 'Reporte reasignado correctamente',
+        idReport: report.idReport,
+        previousArea: previousArea ? { idArea: previousArea.idArea, name: previousArea.name } : null,
+        newArea: { idArea: newArea.idArea, name: newArea.name },
+        fk_idTechnician: report.fk_idTechnician,
+      });
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo reasignar el área del reporte' });
+    }
+  }
+
   //US-017: start report service
   public async startService(req: Request, res: Response){
     try{
