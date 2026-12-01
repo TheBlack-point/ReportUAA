@@ -5,6 +5,7 @@ import { validateCreateReportDto } from '../dto/CreateReportDto.ts';
 import type { RegisterObservationDto } from '../dto/RegisterObservationDto.ts';
 import { validateRegisterObservationDto } from '../dto/RegisterObservationDto.ts';
 import { ClassificationService } from '../services/ClassificationService.ts';
+import { AssignmentService } from '../services/AssignmentService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -178,4 +179,48 @@ export class ReportController {
       return res.status(500).json({ message: 'Error al registrar las observaciones', error });
     }
   }
+
+  public async assignTechnician(req: Request, res: Response) {
+    try {
+      const reportId = Number(req.params.id);
+      const technicianId = Number(req.body.technicianId);
+
+      if(!reportId || !technicianId) {
+        return res.status(400).json({message: 'Datos incompletos'});
+      }
+
+      const report = await AssignmentService.assignTechnician(reportId, technicianId);
+
+      return res.status(200).json({message: 'Técnico asignado correctamente'});
+    }catch(err) {
+      if(err instanceof Error) {
+        return res.status(400).json({message: err.message});
+      }
+
+      return res.status(500).json({message: 'Internal error server'});
+    }
+  }
+
+  public async reassignTechnician(req: Request, res: Response) {
+    try {
+      const reportId = Number(req.params.id);
+      const technicianId = Number(req.body.technicianId);
+
+      if(!reportId || !technicianId) {
+        return res.status(400).json({message: 'Datos incompletos'});
+      }
+
+      const report = await AssignmentService.reassignTechnician(reportId, technicianId);
+
+      return res.status(200).json({message: 'Técnico reasignado correctamente'});
+    }catch(err) {
+      if(err instanceof Error) {
+        return res.status(400).json({message: err.message});
+      }
+      
+      return res.status(500).json({message: 'Internal error server'});
+    }
+  }
+
+  
 }
