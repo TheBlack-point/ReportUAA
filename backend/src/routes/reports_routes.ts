@@ -15,6 +15,7 @@ export class ReportsRoutes {
         router.post('/:id/assign-technician', reportController.assignTechnician);
         router.patch('/:id/observations', reportController.registerObservation);
         router.patch('/:id/reassign-technician', reportController.reassignTechnician);
+        router.patch('/:id/reassign-area', reportController.reassignArea);
 
         router.patch('/:id/start-service', reportController.startService);
         return router;
