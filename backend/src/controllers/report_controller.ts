@@ -5,6 +5,7 @@ import { validateCreateReportDto } from '../dto/CreateReportDto.ts';
 import type { RegisterObservationDto } from '../dto/RegisterObservationDto.ts';
 import { validateRegisterObservationDto } from '../dto/RegisterObservationDto.ts';
 import { ClassificationService } from '../services/ClassificationService.ts';
+import { RoutingService } from '../services/RoutingService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -145,6 +146,22 @@ export class ReportController {
       return res.status(500).json({ message: 'Error al obtener el detalle del reporte', error });
     }
   }
+  //US-005: route report to responsible department
+  public async routeReport(req: Request, res: Response){
+    try{
+      const id = Number(req.params['id']);
+      const result = await RoutingService.routeReport(id);
+
+      if(!result.ok){
+        return res.status(404).json({ message: result.message });
+      }
+
+      return res.status(200).json(result);
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo canalizar el reporte' });
+    }
+  }
 
   // US-019: Register Service Observations
   public async registerObservation(req: Request, res: Response) {
@@ -176,6 +193,34 @@ export class ReportController {
     } catch (error) {
       console.error(error);
       return res.status(500).json({ message: 'Error al registrar las observaciones', error });
+    }
+  }
+
+  //US-017: start report service
+  public async startService(req: Request, res: Response){
+    try{
+      const id = Number(req.params['id']);
+      const report = await Report.findByPk(id);
+
+      if(!report){
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      if(!report.fk_idTechnician){
+        return res.status(400).json({ message: 'El reporte no tiene un técnico asignado' });
+      }
+
+      if(report.status !== 'Pendiente'){
+        return res.status(400).json({ message: `El reporte ya está ${report.status}` });
+      }
+
+      report.status = 'En Proceso';
+      await report.save();
+
+      return res.status(200).json({ message: 'Servicio iniciado', idReport: report.idReport, status: report.status });
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
     }
   }
 }
