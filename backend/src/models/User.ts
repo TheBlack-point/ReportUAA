@@ -7,6 +7,7 @@ interface IUser extends Model {
   idUser: number;
   name: string;
   email: string;
+  isActive: boolean;
 }
 
 const User = sequelize.define<IUser>(
@@ -27,6 +28,11 @@ const User = sequelize.define<IUser>(
       unique: true,
       validate: { isEmail: true },
     },
+    isActive: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
+    }
   },
   { tableName: 'User', timestamps: false }
 );
