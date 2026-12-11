@@ -6,6 +6,7 @@ import Area from './Area.ts';
 import Location from './Location.ts';
 import Report from './Report.ts';
 import PhotoEvidence from './PhotoEvidence.ts';
+import Item from './Item.ts'; //Use for simulate university db
 
 //User 1:1 Reporter
 User.hasOne(Reporter, { foreignKey: 'fk_idUser' });
@@ -36,5 +37,4 @@ Report.hasMany(PhotoEvidence, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' }
 PhotoEvidence.belongsTo(Report, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 
 
-
-export { sequelize, User, Reporter, Technician, Area, Location, Report, PhotoEvidence };
+export { sequelize, User, Reporter, Technician, Area, Location, Report, PhotoEvidence, Item };

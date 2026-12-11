@@ -12,12 +12,12 @@ export class ReportsRoutes {
         router.patch('/:id/route', reportController.routeReport);
         router.get('/:id/details', reportController.getReportDetails);
         router.post('/', reportController.createReport);
-        router.post('/:id/assign-technician', reportController.assignTechnician);
+        router.put('/:id/technician', reportController.assignTechnician);
         router.patch('/:id/observations', reportController.registerObservation);
-        router.patch('/:id/reassign-technician', reportController.reassignTechnician);
-        router.patch('/:id/reassign-area', reportController.reassignArea);
+        router.patch('/:id/technician', reportController.reassignTechnician);
+        router.patch('/:id/area', reportController.reassignArea);
 
-        router.patch('/:id/start-service', reportController.startService);
+        router.patch('/:id/service', reportController.startService);
         return router;
     }
 }
