@@ -7,6 +7,8 @@ interface IUser extends Model {
   idUser: number;
   name: string;
   email: string;
+  password: string;
+  role: 'admin' | 'areaManager' | 'technician' | 'reporter';
   isActive: boolean;
 }
 
@@ -27,6 +29,19 @@ const User = sequelize.define<IUser>(
       allowNull: false,
       unique: true,
       validate: { isEmail: true },
+    },
+    password: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+    },
+    role: {
+        type: DataTypes.ENUM(
+            'admin',
+            'areaManager',
+            'technician',
+            'reporter'
+        ),
+        allowNull: false,
     },
     isActive: {
       type: DataTypes.BOOLEAN,

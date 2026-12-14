@@ -36,5 +36,14 @@ Report.belongsTo(Area, { foreignKey: 'fk_idArea', onDelete: 'RESTRICT' });
 Report.hasMany(PhotoEvidence, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 PhotoEvidence.belongsTo(Report, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 
+// User 1:1 Area
+User.hasOne(Area, {
+    foreignKey: 'fk_idUser'
+});
+
+Area.belongsTo(User, {
+    foreignKey: 'fk_idUser'
+});
+
 
 export { sequelize, User, Reporter, Technician, Area, Location, Report, PhotoEvidence, Item };

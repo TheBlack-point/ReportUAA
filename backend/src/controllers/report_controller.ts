@@ -9,6 +9,7 @@ import { validateReassignAreaDto } from '../dto/ReassignAreaDto.ts';
 import { ClassificationService } from '../services/ClassificationService.ts';
 import { AssignmentService } from '../services/AssignmentService.ts';
 import { RoutingService } from '../services/RoutingService.ts';
+import { AreaReportsService } from '../services/AreaReportsService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -239,6 +240,46 @@ export class ReportController {
       
       return res.status(500).json({message: 'Internal error server'});
     }
+  }
+
+  // Get reports by area
+  public async getReportsByArea(req: Request, res: Response) {
+      try {
+          const areaId = Number(req.params.areaId);
+
+          if (!Number.isInteger(areaId) || areaId <= 0) {
+              return res.status(400).json({
+                  message: 'Invalid area ID'
+              });
+          }
+
+          const authenticatedUser = res.locals.user;
+
+          if (!authenticatedUser || authenticatedUser.role !== 'areaManager') {
+            return res.status(403).json({message: 'Access denied'});
+          }
+
+          const area = await Area.findOne({
+              where: {
+                  fk_idResponsible: authenticatedUser.idUser
+              }
+          });
+
+          if (!area || area.idArea !== areaId) {
+              return res.status(403).json({message: 'Access denied'});
+          }
+
+          const reports = await AreaReportsService.getReportsByArea(areaId);
+
+          return res.status(200).json(reports);
+
+      } catch (err) {
+          if (err instanceof Error && err.message === 'Área no encontrada') {
+              return res.status(404).json({message: 'Area not found'});
+          }
+
+          return res.status(500).json({message: 'Internal server error'});
+      }
   }
 
   // US-014: Reassign Report Department
