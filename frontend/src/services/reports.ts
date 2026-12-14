@@ -1,0 +1,92 @@
+import { client } from '../config/axios';
+
+import type { Report } from '../types/report';
+import type { ApiResult } from '../types/api';
+
+import { getApiErrorMessage } from './apiError';
+
+export const getReportsByArea = async ( areaId: number ): Promise<ApiResult<Report[]>> => {
+
+    try {
+        const response = await client.get<Report[]>(
+            `/reports/area/${areaId}`
+        );
+
+        return {
+            success: true,
+            data: response.data
+        };
+
+    } catch (err) {
+
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+
+    }
+};
+
+export const assignTechnician = async (
+    reportId: number,
+    technicianId: number
+): Promise<ApiResult<string>> => {
+    try {
+        const response = await client.put<{ message: string }>(
+            `/reports/${reportId}/technician`,
+            { technicianId }
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
+
+export const reassignTechnician = async ( reportId: number, technicianId: number): Promise<ApiResult<string>> => {
+    try {
+            const response = await client.patch<{ message: string }>(
+                `/reports/${reportId}/technician`,
+                { technicianId }
+            );
+
+            return {
+                success: true,
+                data: response.data.message
+            };
+
+        } catch (err) {
+            return {
+                success: false,
+                message: getApiErrorMessage(err)
+            };
+        }
+};
+
+export const reassignArea = async (reportId: number, areaId: number): Promise<ApiResult<string>> => {
+    try {
+        const response = await client.patch<{ message: string }>(
+            `/reports/${reportId}/area`,
+            { areaId }
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};

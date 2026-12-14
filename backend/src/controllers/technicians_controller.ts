@@ -1,7 +1,26 @@
 import type { Request, Response } from 'express';
-import { Report, Technician } from '../models/index.ts';
+import { Report, Technician, User } from '../models/index.ts';
 
 export class TechniciansController {
+  // Get registered technicians
+  public async getTechnicians(req: Request, res: Response) {
+      try {
+          const technicians = await Technician.findAll({
+              include: [
+                  {
+                      model: User,
+                      attributes: ['idUser', 'name', 'isActive']
+                  }
+              ]
+          });
+
+          return res.status(200).json(technicians);
+
+      } catch (err) {
+          return res.status(500).json({message: 'Internal server error'});
+      }
+  }
+
   // US-016: View Assigned Reports
   public async getAssignedReports(req: Request, res: Response) {
     try {
