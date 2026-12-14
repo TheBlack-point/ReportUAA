@@ -15,6 +15,8 @@ export interface Report {
     Location?: {
         idLocation: number;
         name: string;
+        building?: string;
+        classroom?: string;
     };
 
     Technician?: {
