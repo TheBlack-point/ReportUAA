@@ -90,3 +90,61 @@ export const reassignArea = async (reportId: number, areaId: number): Promise<Ap
         };
     }
 };
+
+export const startService = async (reportId: number): Promise<ApiResult<string>> => {
+    try {
+        const response = await client.patch<{ message: string }>(
+            `/reports/${reportId}/service`
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
+export const registerObservation = async (reportId: number, notes: string): Promise<ApiResult<string>> => {
+    try {
+        const response = await client.patch<{ message: string }>(
+            `/reports/${reportId}/observations`,
+            { notes }
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
+export const getReportDetails = async (reportId: number): Promise<ApiResult<Report>> => {
+    try {
+        const response = await client.get<Report>(
+            `/reports/${reportId}/details`
+        );
+
+        return {
+            success: true,
+            data: response.data
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
