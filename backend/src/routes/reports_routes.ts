@@ -20,6 +20,7 @@ export class ReportsRoutes {
         router.patch('/:id/technician', reportController.reassignTechnician);
         router.patch('/:id/area', auth, reportController.reassignArea);
         router.patch('/:id/service', reportController.startService);
+        router.post('/:id/notify', auth, reportController.notifyArea);
 
         return router;
     }

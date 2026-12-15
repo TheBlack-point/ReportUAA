@@ -7,6 +7,7 @@ import Location from './Location.ts';
 import Report from './Report.ts';
 import PhotoEvidence from './PhotoEvidence.ts';
 import Item from './Item.ts'; //Use for simulate university db
+import Notification from './Notification.ts';
 
 //User 1:1 Reporter
 User.hasOne(Reporter, { foreignKey: 'fk_idUser' });
@@ -36,14 +37,20 @@ Report.belongsTo(Area, { foreignKey: 'fk_idArea', onDelete: 'RESTRICT' });
 Report.hasMany(PhotoEvidence, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 PhotoEvidence.belongsTo(Report, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 
-// User 1:1 Area
-User.hasOne(Area, {
-    foreignKey: 'fk_idUser'
-});
+// User 1:1 Area (responsible of the area, optional)
+User.hasOne(Area, { foreignKey: 'fk_idResponsible', onDelete: 'SET NULL' });
+Area.belongsTo(User, { as: 'responsible', foreignKey: 'fk_idResponsible', onDelete: 'SET NULL' });
 
-Area.belongsTo(User, {
-    foreignKey: 'fk_idUser'
-});
+//Report 1:n Notification
+Report.hasMany(Notification, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
+Notification.belongsTo(Report, { foreignKey: 'fk_idReport', onDelete: 'CASCADE' });
 
+//Area 1:n Notification
+Area.hasMany(Notification, { foreignKey: 'fk_idArea', onDelete: 'RESTRICT' });
+Notification.belongsTo(Area, { foreignKey: 'fk_idArea', onDelete: 'RESTRICT' });
 
-export { sequelize, User, Reporter, Technician, Area, Location, Report, PhotoEvidence, Item };
+//User 1:n Notification (the responsible who receives it)
+User.hasMany(Notification, { foreignKey: 'fk_idResponsible', onDelete: 'RESTRICT' });
+Notification.belongsTo(User, { foreignKey: 'fk_idResponsible', onDelete: 'RESTRICT' });
+
+export { sequelize, User, Reporter, Technician, Area, Location, Report, PhotoEvidence, Item, Notification };
