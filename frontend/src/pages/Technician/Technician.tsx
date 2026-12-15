@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
 import Header from '../../components/Header';
+import LogoutButton from '../../components/LogoutButton';
 import TechnicianSummaryCards from '../../components/technician/TechnicianSummaryCards';
 import TechnicianReportsTable from '../../components/technician/TechnicianReportsTable';
 import TechnicianDetailsModal from '../../components/technician/modals/TechnicianDetailsModal';
@@ -160,6 +161,8 @@ function Technician() {
                             Gestión y seguimiento operativo de órdenes de servicio asignadas al personal técnico.
                         </p>
                     </div>
+
+                    <LogoutButton />
                 </div>
 
                 {loading && <p>Cargando reportes...</p>}

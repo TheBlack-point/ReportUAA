@@ -221,6 +221,8 @@
         max-width: 1440px;
         width: 100%;
         margin: 0 auto;
+        /* the header is fixed, leave its space so the title is not hidden */
+        margin-top: var(--header-height, 96px);
     }
 
     @media (min-width: 640px) {
