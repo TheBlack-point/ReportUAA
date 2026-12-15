@@ -1,0 +1,24 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height, 96px);
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  border-bottom: 2px solid #bcbcbc;
+  z-index: 50;
+}
+
+.topbar-log {
+  
+}
+
+.topbar img {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+}

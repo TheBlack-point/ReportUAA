@@ -20,6 +20,7 @@ import { getTechnicians } from '../../services/technicians';
 import { getAreas } from '../../services/areas';
 
 import './AreaManager.css';
+import Header from '../../components/Header';
 
 function AreaManager() {
 
@@ -288,14 +289,7 @@ function AreaManager() {
 
     return (
         <>
-
-            <header className="header">
-                <span className="header-title">
-                    Report<span className="header-accent">UAA</span>
-                </span>
-            </header>
-
-
+            <Header />
             <div className="main-layout">
 
                 <AreaSideBar

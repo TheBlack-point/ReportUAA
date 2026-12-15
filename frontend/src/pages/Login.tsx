@@ -63,8 +63,6 @@ function Login() {
 
             <div className="login-container">
                 <div className="login-header">
-                    {/* <!-- Logo institucional --> */}
-                    <img src="img/logo.png" alt="Logo institucional" className="logo"/>
                     <h2>Sistema de Gestión de Reportes</h2>
                     <p>Acceso administrativo</p>
                 </div>

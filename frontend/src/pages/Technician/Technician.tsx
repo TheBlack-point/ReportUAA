@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 
+import Header from '../../components/Header';
 import TechnicianSummaryCards from '../../components/technician/TechnicianSummaryCards';
 import TechnicianReportsTable from '../../components/technician/TechnicianReportsTable';
 import TechnicianDetailsModal from '../../components/technician/modals/TechnicianDetailsModal';
@@ -132,13 +133,7 @@ function Technician() {
     return (
         <div className="technician-page">
 
-            <header className="top-bar">
-                <div className="top-bar-left"></div>
-                <span className="top-bar-brand">
-                    Report<span className="top-bar-brand-accent">UAA</span>
-                </span>
-                <div className="top-bar-right"></div>
-            </header>
+            <Header />
 
             <main className="main-container">
 

@@ -22,7 +22,7 @@
     --color-success: #15803d;
     --color-warning: #f5af33;
 
-    --header-height: 64px;
+    --header-height: 96px;
     --sidebar-width: 256px;
 
     --font-heading: 'Montserrat', sans-serif;
@@ -63,43 +63,6 @@ button:focus-visible,
 a:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 3px;
-}
-
-/* Header */
-
-.header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    height: var(--header-height);
-
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 28px;
-
-    z-index: 50;
-}
-
-.header-title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.25rem;
-
-    letter-spacing: -0.02em;
-    color: var(--color-primary);
-    line-height: 1.1;
-}
-
-.header-accent {
-    color: var(--color-accent);
 }
 
 /* Sidebar */
