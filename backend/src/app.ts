@@ -9,8 +9,7 @@ const port = Number(process.env['PORT']);
 async function main() {
     try {
         await sequelizeConnection.connect();
-        const server = new Server({port, routes:
-            AppRoutes.router});
+        const server = new Server({port, routes: AppRoutes.router, origin: process.env['ORIGIN'] ?? '*'});
         server.start();
     } catch(err) {
         console.log(err);
