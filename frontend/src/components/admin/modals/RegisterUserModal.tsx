@@ -5,6 +5,7 @@ export interface NewAreaManager {
     name: string;
     idUser: number;
     email: string;
+    password: string;
 }
 
 interface RegisterUserModalProps {
@@ -17,10 +18,11 @@ function RegisterUserModal({ onClose, onConfirm }: RegisterUserModalProps) {
     const [name, setName] = useState('');
     const [idUser, setIdUser] = useState('');
     const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
-        onConfirm({ name: name.trim(), idUser: Number(idUser), email: email.trim() });
+        onConfirm({ name: name.trim(), idUser: Number(idUser), email: email.trim(), password });
     };
 
     return (
@@ -65,6 +67,18 @@ function RegisterUserModal({ onClose, onConfirm }: RegisterUserModalProps) {
                         required
                         value={email}
                         onChange={e => setEmail(e.target.value)}
+                    />
+                </div>
+
+                <div className="modal-campo">
+                    <label htmlFor="u-password">Contraseña inicial (mínimo 8 caracteres)</label>
+                    <input
+                        type="password"
+                        id="u-password"
+                        required
+                        minLength={8}
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
                     />
                 </div>
 

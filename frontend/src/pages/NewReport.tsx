@@ -74,7 +74,6 @@ function NewReport() {
 
     // TODO: POST /reports cannot be sent yet:
     // - the reporter cannot log in, so there is no fk_idReporter
-    // - the backend still asks for priority and fk_idArea (they should be set by the system)
     // - there is no endpoint to upload the evidence photos
     setMessage('El envío del reporte todavía no está disponible en el backend.');
   };

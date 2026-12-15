@@ -2,10 +2,8 @@ export interface CreateReportDto {
   elementCode: string;
   description: string;
   issueType: string;
-  priority: number;
   fk_idReporter: number;
   fk_idLocation: number;
-  fk_idArea: number;
   inspectionVisit?: boolean;
   notes?: string;
 }
@@ -35,17 +33,11 @@ export const validateCreateReportDto = (data: any): string[] => {
   if (!isText(data.issueType, 100)) {
     errors.push('issueType es obligatorio (máximo 100 caracteres)');
   }
-  if (!isPositiveInt(data.priority)) {
-    errors.push('priority debe ser un número entero mayor a 0');
-  }
   if (!isPositiveInt(data.fk_idReporter)) {
     errors.push('fk_idReporter debe ser un número entero mayor a 0');
   }
   if (!isPositiveInt(data.fk_idLocation)) {
     errors.push('fk_idLocation debe ser un número entero mayor a 0');
-  }
-  if (!isPositiveInt(data.fk_idArea)) {
-    errors.push('fk_idArea debe ser un número entero mayor a 0');
   }
   if (data.inspectionVisit !== undefined && typeof data.inspectionVisit !== 'boolean') {
     errors.push('inspectionVisit debe ser true o false');

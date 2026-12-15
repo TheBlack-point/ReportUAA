@@ -110,6 +110,42 @@ export const startService = async (reportId: number): Promise<ApiResult<string>>
     }
 };
 
+export const resolveReport = async (reportId: number): Promise<ApiResult<string>> => {
+    try {
+        const response = await client.patch<{ message: string }>(
+            `/reports/${reportId}/resolve`
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
+export const getReportsCount = async (): Promise<ApiResult<number>> => {
+    try {
+        const response = await client.get<{ total: number }>('/reports/count');
+
+        return {
+            success: true,
+            data: response.data.total
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
 export const registerObservation = async (reportId: number, notes: string): Promise<ApiResult<string>> => {
     try {
         const response = await client.patch<{ message: string }>(

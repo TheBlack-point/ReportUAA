@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 
+import type { NewUser } from '../../../types/user';
+
 interface AddTechnicianModalProps {
     onClose: () => void;
-    onConfirm: (
-        technicianId: number,
-        specialty: string
-    ) => void;
+    onConfirm: (technician: NewUser) => void;
 }
 
 function AddTechnicianModal({ onClose, onConfirm }: AddTechnicianModalProps) {
 
     const [technicianId, setTechnicianId] = useState('');
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [specialty, setSpecialty] = useState('');
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -20,9 +22,17 @@ function AddTechnicianModal({ onClose, onConfirm }: AddTechnicianModalProps) {
         const id = Number(technicianId);
 
         if (!Number.isInteger(id) || id <= 0) return;
-        if (!specialty.trim()) return;
+        if (!name.trim() || !email.trim() || !specialty.trim()) return;
+        if (password.length < 8) return;
 
-        onConfirm(id, specialty.trim());
+        onConfirm({
+            idUser: id,
+            name: name.trim(),
+            email: email.trim(),
+            password,
+            role: 'technician',
+            specialty: specialty.trim()
+        });
     };
 
     return (
@@ -67,6 +77,51 @@ function AddTechnicianModal({ onClose, onConfirm }: AddTechnicianModalProps) {
                                 onChange={(event) =>
                                     setTechnicianId(event.target.value)
                                 }
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="new-technician-name">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                id="new-technician-name"
+                                type="text"
+                                value={name}
+                                onChange={(event) => setName(event.target.value)}
+                                maxLength={100}
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="new-technician-email">
+                                Correo
+                            </label>
+
+                            <input
+                                id="new-technician-email"
+                                type="email"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
+                                maxLength={150}
+                                required
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="new-technician-password">
+                                Contraseña inicial (mínimo 8 caracteres)
+                            </label>
+
+                            <input
+                                id="new-technician-password"
+                                type="password"
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
+                                minLength={8}
                                 required
                             />
                         </div>

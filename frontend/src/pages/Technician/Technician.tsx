@@ -9,7 +9,7 @@ import ObservationModal from '../../components/technician/modals/ObservationModa
 import type { Report } from '../../types/report';
 
 import { getAssignedReports } from '../../services/technicians';
-import { startService, registerObservation, getReportDetails } from '../../services/reports';
+import { startService, resolveReport, registerObservation, getReportDetails } from '../../services/reports';
 
 import './Technician.css';
 
@@ -112,6 +112,21 @@ function Technician() {
         await loadReports();
     };
 
+    const handleResolve = async (report: Report) => {
+        setErrorMessage(null);
+        setSuccessMessage(null);
+
+        const result = await resolveReport(report.idReport);
+
+        if (!result.success) {
+            setErrorMessage(result.message);
+            return;
+        }
+
+        setSuccessMessage(`Folio #${report.idReport} marcado como resuelto.`);
+        await loadReports();
+    };
+
     const handleRegisterObservation = async (notes: string) => {
         if (!selectedReport) return;
 
@@ -165,6 +180,7 @@ function Technician() {
                     onStatusFilterChange={setStatusFilter}
                     onViewDetails={openDetails}
                     onStartService={handleStartService}
+                    onResolve={handleResolve}
                     onRegisterObservation={openObservation}
                 />
 
