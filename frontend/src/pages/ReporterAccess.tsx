@@ -33,7 +33,7 @@ function ReporterAccess() {
         sessionStorage.setItem('token', result.data.token);
         sessionStorage.setItem('user', JSON.stringify(result.data.user));
 
-        navigate('/report/new');
+        navigate('/reportuaa/report/new');
     };
 
     return (

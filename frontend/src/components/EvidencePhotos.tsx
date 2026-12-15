@@ -5,7 +5,6 @@ interface EvidencePhotosProps {
     photos: Report['PhotoEvidences'];
 }
 
-// Thumbnails of the report photos; each one opens the full image
 function EvidencePhotos({ photos }: EvidencePhotosProps) {
     const validPhotos = (photos ?? []).filter(photo => photo.filePath);
 

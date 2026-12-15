@@ -8,7 +8,7 @@ export class AuthController {
         try {
             const { idUser, password } = req.body;
 
-            if (!Number.isInteger(idUser) || idUser <= 0 || typeof password !== 'string' || password.trim() === '') {
+            if (!Number.isInteger(idUser) || idUser < 100000 || idUser > 999999 || typeof password !== 'string' || password.trim() === '') {
                 return res.status(400).json({ message: 'Invalid credentials format' });
             }
 
@@ -67,7 +67,7 @@ export class AuthController {
         try {
             const { idUser } = req.body ?? {};
 
-            if (!Number.isInteger(idUser) || idUser <= 0) {
+            if (!Number.isInteger(idUser) || idUser < 100000 || idUser > 999999) {
                 return res.status(400).json({ message: 'Invalid credentials format' });
             }
 
