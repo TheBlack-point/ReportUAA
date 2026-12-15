@@ -7,6 +7,7 @@ import { validateRegisterObservationDto } from '../dto/RegisterObservationDto.ts
 import type { ReassignAreaDto } from '../dto/ReassignAreaDto.ts';
 import { validateReassignAreaDto } from '../dto/ReassignAreaDto.ts';
 import { ClassificationService } from '../services/ClassificationService.ts';
+import { PriorityService } from '../services/PriorityService.ts';
 import { AssignmentService } from '../services/AssignmentService.ts';
 import { RoutingService } from '../services/RoutingService.ts';
 import { AreaReportsService } from '../services/AreaReportsService.ts';
@@ -92,11 +93,14 @@ export class ReportController {
         return res.status(404).json({ message: 'El área no existe' });
       }
 
+      //the system assigns the priority automatically
+      const priority = PriorityService.calculatePriority(data.issueType, data.description);
+
       const report = await Report.create({
         elementCode: data.elementCode,
         description: data.description,
         issueType: data.issueType,
-        priority: data.priority,
+        priority,
         fk_idReporter: data.fk_idReporter,
         fk_idLocation: data.fk_idLocation,
         fk_idArea: area.idArea,
@@ -361,6 +365,46 @@ export class ReportController {
     }catch (error){
       console.error(error);
       return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
+    }
+  }
+
+  // Mark report as resolved
+  public async resolveReport(req: Request, res: Response){
+    try{
+      const id = Number(req.params['id']);
+      const report = await Report.findByPk(id);
+
+      if(!report){
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      if(report.status !== 'En Proceso'){
+        return res.status(400).json({ message: 'Solo se puede resolver un reporte En Proceso' });
+      }
+
+      report.status = 'Resuelto';
+      await report.save();
+
+      return res.status(200).json({ message: 'Reporte resuelto', idReport: report.idReport, status: report.status });
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo resolver el reporte' });
+    }
+  }
+
+  // Total of reports (admin dashboard)
+  public async countReports(_req: Request, res: Response){
+    try{
+      if(res.locals.user?.role !== 'admin'){
+        return res.status(403).json({ message: 'Acceso denegado' });
+      }
+
+      const total = await Report.count();
+
+      return res.status(200).json({ total });
+    }catch (error){
+      console.error(error);
+      return res.status(500).json({ message: 'Error al contar los reportes' });
     }
   }
 

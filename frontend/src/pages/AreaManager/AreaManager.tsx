@@ -14,11 +14,12 @@ import DisableTechnicianModal from '../../components/areaManager/modals/DisableT
 import type { Report } from '../../types/report';
 import type { Technician } from '../../types/technician';
 import type { Area } from '../../types/area';
+import type { NewUser } from '../../types/user';
 
 import {getReportsByArea, assignTechnician, reassignTechnician, reassignArea} from '../../services/reports';
 import { getTechnicians } from '../../services/technicians';
 import { getAreas } from '../../services/areas';
-import { deactivateUser } from '../../services/users';
+import { deactivateUser, registerUser } from '../../services/users';
 
 import './AreaManager.css';
 import Header from '../../components/Header';
@@ -262,6 +263,27 @@ function AreaManager() {
         closeModal();
     };
 
+    // Add technician (creates its user and technician)
+    const handleAddTechnician = async (technician: NewUser) => {
+
+        setErrorMessage(null);
+
+        const result = await registerUser(technician);
+
+        if (!result.success) {
+            setErrorMessage(result.message);
+            return;
+        }
+
+        const techniciansResult = await getTechnicians();
+
+        if (techniciansResult.success) {
+            setTechnicians(techniciansResult.data);
+        }
+
+        closeModal();
+    };
+
     // Reassign area
     const handleReassignArea = async (areaId: number) => {
 
@@ -435,11 +457,7 @@ function AreaManager() {
             {activeModal === 'addTechnician' && (
                 <AddTechnicianModal
                     onClose={closeModal}
-                    onConfirm={() => {
-                        // TODO: there is no endpoint to register a technician
-                        setErrorMessage('Agregar técnicos todavía no está disponible en el backend.');
-                        closeModal();
-                    }}
+                    onConfirm={handleAddTechnician}
                 />
             )}
 

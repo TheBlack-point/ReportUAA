@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 
 import type { Area } from '../../../types/area';
+import type { User } from '../../../types/user';
 
 export interface DepartmentForm {
     name: string;
@@ -10,12 +11,13 @@ export interface DepartmentForm {
 
 interface DepartmentModalProps {
     area: Area | null; // null = add a new department
+    managers: User[];
     onClose: () => void;
     onConfirm: (form: DepartmentForm) => void;
     onDelete: (area: Area) => void;
 }
 
-function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModalProps) {
+function DepartmentModal({ area, managers, onClose, onConfirm, onDelete }: DepartmentModalProps) {
 
     const [name, setName] = useState(area?.name ?? '');
     const [responsibleId, setResponsibleId] = useState(
@@ -56,17 +58,20 @@ function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModal
 
                 {area && (
                     <div className="modal-campo">
-                        <label htmlFor="d-resp">ID del responsable único asignado</label>
-                        {/* TODO: change to a list of area managers when GET /users exists */}
-                        <input
-                            type="number"
+                        <label htmlFor="d-resp">Responsable único asignado</label>
+                        <select
                             id="d-resp"
-                            min="1"
-                            placeholder="ID del usuario con rol de responsable de área"
                             required
                             value={responsibleId}
                             onChange={e => setResponsibleId(e.target.value)}
-                        />
+                        >
+                            <option value="">Selecciona un responsable</option>
+                            {managers.map(manager => (
+                                <option key={manager.idUser} value={manager.idUser}>
+                                    {manager.name} (ID {manager.idUser})
+                                </option>
+                            ))}
+                        </select>
                     </div>
                 )}
 

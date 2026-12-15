@@ -15,15 +15,18 @@ import DepartmentModal from '../../components/admin/modals/DepartmentModal';
 import LocationModal from '../../components/admin/modals/LocationModal';
 import ItemReportsModal from '../../components/admin/modals/ItemReportsModal';
 import type { DepartmentForm } from '../../components/admin/modals/DepartmentModal';
+import type { NewAreaManager } from '../../components/admin/modals/RegisterUserModal';
 
 import type { Area } from '../../types/area';
 import type { Location, LocationInput } from '../../types/location';
 import type { Item, ItemReports } from '../../types/item';
+import type { User } from '../../types/user';
 
 import { getAreas, registerArea, setAreaResponsible } from '../../services/areas';
 import { getInventory, getItemReports } from '../../services/inventory';
 import { getLocations, createLocation, updateLocation } from '../../services/locations';
-import { activateUser, deactivateUser } from '../../services/users';
+import { getUsers, registerUser, activateUser, deactivateUser } from '../../services/users';
+import { getReportsCount } from '../../services/reports';
 
 import './Admin.css';
 
@@ -44,8 +47,8 @@ function Admin() {
 
     const [activeSection, setActiveSection] = useState<AdminSection>('dashboard');
 
-    //TODO: fill with GET /users when it exists
-    const [users] = useState<AdminUser[]>([]);
+    const [users, setUsers] = useState<User[]>([]);
+    const [reportsCount, setReportsCount] = useState<number | null>(null);
     const [areas, setAreas] = useState<Area[]>([]);
     const [locations, setLocations] = useState<Location[]>([]);
     const [items, setItems] = useState<Item[]>([]);
@@ -69,6 +72,22 @@ function Admin() {
         }
     };
 
+    const loadUsers = async () => {
+        const result = await getUsers();
+        if (result.success) {
+            setUsers(result.data);
+        } else {
+            setErrorMessage(result.message);
+        }
+    };
+
+    const loadReportsCount = async () => {
+        const result = await getReportsCount();
+        if (result.success) {
+            setReportsCount(result.data);
+        }
+    };
+
     const loadInventory = async () => {
         const result = await getInventory();
         if (result.success) {
@@ -89,9 +108,21 @@ function Admin() {
 
     useEffect(() => {
         loadAreas();
+        loadUsers();
+        loadReportsCount();
         loadLocations();
         loadInventory();
     }, []);
+
+    //Only area managers are shown in the users section
+    const areaManagers = users.filter(user => user.role === 'areaManager');
+    const managerRows: AdminUser[] = areaManagers.map(user => ({
+        idUser: user.idUser,
+        name: user.name,
+        email: user.email,
+        isActive: user.isActive,
+        areaName: user.Area?.name ?? null
+    }));
 
     //Messages
     const showResult = (success: boolean, message: string) => {
@@ -111,19 +142,22 @@ function Admin() {
     const handleActivate = async (user: AdminUser) => {
         const result = await activateUser(user.idUser);
         showResult(result.success, result.success ? result.data : result.message);
-        //TODO: reload users when GET /users exists
+        await loadUsers();
     };
 
     const handleDeactivate = async (user: AdminUser) => {
         const result = await deactivateUser(user.idUser);
         showResult(result.success, result.success ? result.data : result.message);
-        //TODO: reload users when GET /users exists
+        await loadUsers();
     };
 
-    const handleRegisterUser = () => {
-        //TODO: connect when there is an endpoint to register an area manager
-        showResult(false, 'Registrar responsable todavía no está disponible en el backend.');
-        closeModal();
+    const handleRegisterUser = async (user: NewAreaManager) => {
+        const result = await registerUser({ ...user, role: 'areaManager' });
+        showResult(result.success, result.success ? result.data : result.message);
+        if (result.success) {
+            closeModal();
+            await loadUsers();
+        }
     };
 
     //Departments
@@ -141,7 +175,7 @@ function Admin() {
 
         //US-030: assign the responsible. TODO: renaming needs an endpoint to modify a department
         if (form.responsibleId === null || !Number.isInteger(form.responsibleId) || form.responsibleId <= 0) {
-            showResult(false, 'Escribe un ID de usuario válido.');
+            showResult(false, 'Selecciona un responsable.');
             return;
         }
 
@@ -150,6 +184,7 @@ function Admin() {
         if (result.success) {
             closeModal();
             await loadAreas();
+            await loadUsers();
         }
     };
 
@@ -208,15 +243,16 @@ function Admin() {
 
                     {activeSection === 'dashboard' && (
                         <AdminDashboard
-                            responsiblesCount={areas.filter(area => area.responsible).length}
+                            responsiblesCount={areaManagers.filter(user => user.isActive).length}
                             departmentsCount={areas.length}
                             locationsCount={locations.length}
+                            reportsCount={reportsCount}
                         />
                     )}
 
                     {activeSection === 'usuarios' && (
                         <UsersTable
-                            users={users}
+                            users={managerRows}
                             onRegister={() => setActiveModal('user')}
                             onActivate={handleActivate}
                             onDeactivate={handleDeactivate}
@@ -261,6 +297,7 @@ function Admin() {
             {activeModal === 'department' && (
                 <DepartmentModal
                     area={selectedArea}
+                    managers={areaManagers.filter(user => user.isActive)}
                     onClose={closeModal}
                     onConfirm={handleSaveDepartment}
                     onDelete={handleDeleteDepartment}

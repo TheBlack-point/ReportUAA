@@ -42,9 +42,8 @@ function UsersTable({ users, onRegister, onActivate, onDeactivate }: UsersTableP
                     <tbody>
                         {users.length === 0 ? (
                             <tr>
-                                {/* TODO: list comes from GET /users (not available yet) */}
                                 <td colSpan={5} className="suave">
-                                    Pendiente de conexión con el backend.
+                                    No hay responsables registrados.
                                 </td>
                             </tr>
                         ) : (

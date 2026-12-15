@@ -2,17 +2,17 @@ interface AdminDashboardProps {
     responsiblesCount: number;
     departmentsCount: number;
     locationsCount: number;
+    reportsCount: number | null;
 }
 
-function AdminDashboard({ responsiblesCount, departmentsCount, locationsCount }: AdminDashboardProps) {
+function AdminDashboard({ responsiblesCount, departmentsCount, locationsCount, reportsCount }: AdminDashboardProps) {
     return (
         <section className="kpi-grid">
 
-            {/* Counted from the areas that have a responsible. TODO: active / inactive needs GET /users */}
             <div className="kpi-card">
                 <strong className="exito">{responsiblesCount}</strong>
                 <span>Responsables de área</span>
-                <small>Asignados a un departamento</small>
+                <small>Activos en el sistema</small>
             </div>
 
             <div className="kpi-card">
@@ -27,11 +27,10 @@ function AdminDashboard({ responsiblesCount, departmentsCount, locationsCount }:
                 <small>Edificios y espacios</small>
             </div>
 
-            {/* TODO: needs an endpoint to count all reports */}
             <div className="kpi-card">
-                <strong className="peligro">—</strong>
+                <strong className="peligro">{reportsCount ?? '—'}</strong>
                 <span>Reportes totales</span>
-                <small>Pendiente de conexión con el backend</small>
+                <small>Registrados en el sistema</small>
             </div>
 
         </section>

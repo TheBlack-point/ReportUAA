@@ -7,6 +7,7 @@ export class ReportsRoutes {
         const router = Router();
         const reportController = new ReportController();
 
+        router.get('/count', auth, reportController.countReports);
         router.get('/:id', reportController.getReportById);
         router.get('/:id/status', reportController.getReportStatus);
         router.get('/:id/progress', auth, reportController.getReportProgress);
@@ -20,6 +21,7 @@ export class ReportsRoutes {
         router.patch('/:id/technician', reportController.reassignTechnician);
         router.patch('/:id/area', auth, reportController.reassignArea);
         router.patch('/:id/service', reportController.startService);
+        router.patch('/:id/resolve', reportController.resolveReport);
         router.post('/:id/notify', auth, reportController.notifyArea);
 
         return router;

@@ -9,6 +9,7 @@ interface TechnicianReportsTableProps {
     onStatusFilterChange: (status: string) => void;
     onViewDetails: (report: Report) => void;
     onStartService: (report: Report) => void;
+    onResolve: (report: Report) => void;
     onRegisterObservation: (report: Report) => void;
 }
 
@@ -25,6 +26,7 @@ function TechnicianReportsTable({
     onStatusFilterChange,
     onViewDetails,
     onStartService,
+    onResolve,
     onRegisterObservation
 }: TechnicianReportsTableProps) {
 
@@ -160,13 +162,21 @@ function TechnicianReportsTable({
                                                 Ver Detalle
                                             </button>
 
-                                            {report.status === 'Pendiente' ? (
+                                            {report.status === 'Pendiente' && (
                                                 <button type="button" className="btn-action-start" onClick={() => onStartService(report)}>
                                                     Iniciar Servicio
                                                 </button>
-                                            ) : (
+                                            )}
+
+                                            {report.status === 'En Proceso' && (
+                                                <button type="button" className="btn-action-start" onClick={() => onResolve(report)}>
+                                                    Marcar Resuelto
+                                                </button>
+                                            )}
+
+                                            {report.status === 'Resuelto' && (
                                                 <button type="button" className="btn-action-disabled" disabled>
-                                                    {report.status === 'Resuelto' ? 'Finalizado' : 'Iniciado'}
+                                                    Finalizado
                                                 </button>
                                             )}
 
