@@ -11,6 +11,7 @@ import { AssignmentService } from '../services/AssignmentService.ts';
 import { RoutingService } from '../services/RoutingService.ts';
 import { AreaReportsService } from '../services/AreaReportsService.ts';
 import { ReportTrackingService } from '../services/ReportTrackingService.ts';
+import { NotificationService } from '../services/NotificationService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -360,6 +361,26 @@ export class ReportController {
     }catch (error){
       console.error(error);
       return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
+    }
+  }
+
+  // US-006: notify responsible area
+  public async notifyArea(req: Request, res: Response) {
+    try {
+      const id = Number(req.params['id']);
+      if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: 'ID de reporte inválido' });
+      }
+
+      const result = await NotificationService.notifyArea(id);
+      if (!result.ok) {
+        return res.status(result.status).json({ message: result.message });
+      }
+
+      return res.status(201).json({ message: result.message, notification: result.notification });
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ message: 'No se pudo notificar al área' });
     }
   }
 
