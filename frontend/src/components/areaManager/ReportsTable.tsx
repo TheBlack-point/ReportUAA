@@ -66,8 +66,9 @@ function ReportsTable({
                                         </div>
 
                                         <div className="folio-sub">
-                                            {report.Location?.name
-                                                ?? 'Ubicación no disponible'}
+                                            {report.Location
+                                                ? `${report.Location.building} — ${report.Location.classroom}`
+                                                : 'Ubicación no disponible'}
                                         </div>
                                     </td>
 

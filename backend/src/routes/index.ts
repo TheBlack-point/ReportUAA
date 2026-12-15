@@ -5,6 +5,7 @@ import { AreasRoutes } from "./areas_routes.ts"
 import { UsersRoutes } from "./users_routes.ts";
 import { AuthRoutes } from "./auth_routes.ts";
 import { LocationsRoutes } from "./locations_routes.ts";
+import { InventoryRoutes } from "./inventory_routes.ts";
 
 export class AppRoutes {
     static get router(): Router {
@@ -16,6 +17,7 @@ export class AppRoutes {
         router.use('/areas', AreasRoutes.router);
         router.use('/users', UsersRoutes.router);
         router.use('/locations', LocationsRoutes.router);
+        router.use('/inventory', InventoryRoutes.router);
         return router;
     }
 }

@@ -3,20 +3,31 @@ import type { FormEvent } from 'react';
 
 import type { Area } from '../../../types/area';
 
+export interface DepartmentForm {
+    name: string;
+    responsibleId: number | null;
+}
+
 interface DepartmentModalProps {
     area: Area | null; // null = add a new department
     onClose: () => void;
-    onConfirm: (name: string) => void;
+    onConfirm: (form: DepartmentForm) => void;
     onDelete: (area: Area) => void;
 }
 
 function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModalProps) {
 
     const [name, setName] = useState(area?.name ?? '');
+    const [responsibleId, setResponsibleId] = useState(
+        area?.responsible ? String(area.responsible.idUser) : ''
+    );
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
-        onConfirm(name.trim());
+        onConfirm({
+            name: name.trim(),
+            responsibleId: responsibleId.trim() === '' ? null : Number(responsibleId)
+        });
     };
 
     return (
@@ -30,11 +41,14 @@ function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModal
 
                 <div className="modal-campo">
                     <label htmlFor="d-nombre">Nombre del departamento</label>
+                    {/* TODO: renaming needs an endpoint to modify a department */}
                     <input
                         type="text"
                         id="d-nombre"
                         placeholder="Ej. Carpintería y Cancelería"
                         required
+                        maxLength={100}
+                        readOnly={area !== null}
                         value={name}
                         onChange={e => setName(e.target.value)}
                     />
@@ -42,11 +56,17 @@ function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModal
 
                 {area && (
                     <div className="modal-campo">
-                        <label htmlFor="d-resp">Responsable único asignado</label>
-                        {/* TODO: options need GET /users (area managers) and an endpoint to assign the responsible (US-030) */}
-                        <select id="d-resp" disabled>
-                            <option>Pendiente de conexión con el backend</option>
-                        </select>
+                        <label htmlFor="d-resp">ID del responsable único asignado</label>
+                        {/* TODO: change to a list of area managers when GET /users exists */}
+                        <input
+                            type="number"
+                            id="d-resp"
+                            min="1"
+                            placeholder="ID del usuario con rol de responsable de área"
+                            required
+                            value={responsibleId}
+                            onChange={e => setResponsibleId(e.target.value)}
+                        />
                     </div>
                 )}
 
@@ -61,7 +81,7 @@ function DepartmentModal({ area, onClose, onConfirm, onDelete }: DepartmentModal
                             Cancelar
                         </a>
                         <button type="submit" className="btn principal">
-                            {area ? 'Guardar cambios' : 'Registrar departamento'}
+                            {area ? 'Guardar responsable' : 'Registrar departamento'}
                         </button>
                     </div>
                 </div>

@@ -13,11 +13,15 @@ import InventoryTable from '../../components/admin/InventoryTable';
 import RegisterUserModal from '../../components/admin/modals/RegisterUserModal';
 import DepartmentModal from '../../components/admin/modals/DepartmentModal';
 import LocationModal from '../../components/admin/modals/LocationModal';
+import ItemReportsModal from '../../components/admin/modals/ItemReportsModal';
+import type { DepartmentForm } from '../../components/admin/modals/DepartmentModal';
 
 import type { Area } from '../../types/area';
 import type { Location, LocationInput } from '../../types/location';
+import type { Item, ItemReports } from '../../types/item';
 
-import { getAreas } from '../../services/areas';
+import { getAreas, registerArea, setAreaResponsible } from '../../services/areas';
+import { getInventory, getItemReports } from '../../services/inventory';
 import { getLocations, createLocation, updateLocation } from '../../services/locations';
 import { activateUser, deactivateUser } from '../../services/users';
 
@@ -44,6 +48,8 @@ function Admin() {
     const [users] = useState<AdminUser[]>([]);
     const [areas, setAreas] = useState<Area[]>([]);
     const [locations, setLocations] = useState<Location[]>([]);
+    const [items, setItems] = useState<Item[]>([]);
+    const [itemReports, setItemReports] = useState<ItemReports | null>(null);
 
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -63,6 +69,15 @@ function Admin() {
         }
     };
 
+    const loadInventory = async () => {
+        const result = await getInventory();
+        if (result.success) {
+            setItems(result.data);
+        } else {
+            setErrorMessage(result.message);
+        }
+    };
+
     const loadLocations = async () => {
         const result = await getLocations();
         if (result.success) {
@@ -75,6 +90,7 @@ function Admin() {
     useEffect(() => {
         loadAreas();
         loadLocations();
+        loadInventory();
     }, []);
 
     //Messages
@@ -88,6 +104,7 @@ function Admin() {
         setActiveModal(null);
         setSelectedArea(null);
         setSelectedLocation(null);
+        setItemReports(null);
     };
 
     //Users
@@ -110,16 +127,47 @@ function Admin() {
     };
 
     //Departments
-    const handleSaveDepartment = () => {
-        //TODO: POST /areas (US-030) to add, and an endpoint to modify a department
-        showResult(false, 'Guardar departamentos todavía no está disponible en el backend.');
-        closeModal();
+    const handleSaveDepartment = async (form: DepartmentForm) => {
+        //US-030: add a department
+        if (!selectedArea) {
+            const result = await registerArea(form.name);
+            showResult(result.success, result.success ? `Departamento ${result.data.name} registrado` : result.message);
+            if (result.success) {
+                closeModal();
+                await loadAreas();
+            }
+            return;
+        }
+
+        //US-030: assign the responsible. TODO: renaming needs an endpoint to modify a department
+        if (form.responsibleId === null || !Number.isInteger(form.responsibleId) || form.responsibleId <= 0) {
+            showResult(false, 'Escribe un ID de usuario válido.');
+            return;
+        }
+
+        const result = await setAreaResponsible(selectedArea.idArea, form.responsibleId);
+        showResult(result.success, result.success ? result.data : result.message);
+        if (result.success) {
+            closeModal();
+            await loadAreas();
+        }
     };
 
     const handleDeleteDepartment = () => {
         //TODO: connect when there is an endpoint to delete a department
         showResult(false, 'Eliminar departamentos todavía no está disponible en el backend.');
         closeModal();
+    };
+
+    //Inventory (US-013): reports of an item
+    const handleViewItemReports = async (item: Item) => {
+        const result = await getItemReports(item.uidItem);
+        if (result.success) {
+            setItemReports(result.data);
+            setActiveModal('itemReports');
+        } else {
+            showResult(false, result.message);
+        }
     };
 
     //Locations (US-038, US-040)
@@ -146,6 +194,7 @@ function Admin() {
                     onSectionChange={setActiveSection}
                     departmentsCount={areas.length}
                     locationsCount={locations.length}
+                    inventoryCount={items.length}
                     userName={sessionUser.name}
                     userId={sessionUser.idUser}
                 />
@@ -159,6 +208,7 @@ function Admin() {
 
                     {activeSection === 'dashboard' && (
                         <AdminDashboard
+                            responsiblesCount={areas.filter(area => area.responsible).length}
                             departmentsCount={areas.length}
                             locationsCount={locations.length}
                         />
@@ -195,7 +245,9 @@ function Admin() {
                         />
                     )}
 
-                    {activeSection === 'inventario' && <InventoryTable />}
+                    {activeSection === 'inventario' && (
+                        <InventoryTable items={items} onViewReports={handleViewItemReports} />
+                    )}
                 </main>
             </div>
 
@@ -212,6 +264,13 @@ function Admin() {
                     onClose={closeModal}
                     onConfirm={handleSaveDepartment}
                     onDelete={handleDeleteDepartment}
+                />
+            )}
+
+            {activeModal === 'itemReports' && itemReports && (
+                <ItemReportsModal
+                    data={itemReports}
+                    onClose={closeModal}
                 />
             )}
 

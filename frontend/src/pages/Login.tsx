@@ -67,7 +67,7 @@ function Login() {
                     <p>Acceso administrativo</p>
                 </div>
 
-                <form className="login-form">
+                <form className="login-form" onSubmit={handleSubmit}>
                     <div className="input-group">
                         <label htmlFor="identifier">ID</label>
                         <input 
@@ -76,6 +76,8 @@ function Login() {
                             name="identifier" 
                             placeholder="Ingresa tu ID" 
                             required
+                            value={idUser}
+                            onChange={e => setIdUser(e.target.value)}
                         />
                     </div>
 
@@ -87,8 +89,14 @@ function Login() {
                             name="password" 
                             placeholder="********" 
                             required
+                            value={password}
+                            onChange={e => setPassword(e.target.value)}
                         />
                     </div>
+
+                    {errorMessage && (
+                        <p className="error-message">{errorMessage}</p>
+                    )}
 
                     <button type="submit" className="btn-login">Iniciar sesión</button>
                 </form>

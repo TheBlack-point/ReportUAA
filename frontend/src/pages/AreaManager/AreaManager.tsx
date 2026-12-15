@@ -18,6 +18,7 @@ import type { Area } from '../../types/area';
 import {getReportsByArea, assignTechnician, reassignTechnician, reassignArea} from '../../services/reports';
 import { getTechnicians } from '../../services/technicians';
 import { getAreas } from '../../services/areas';
+import { deactivateUser } from '../../services/users';
 
 import './AreaManager.css';
 import Header from '../../components/Header';
@@ -235,6 +236,32 @@ function AreaManager() {
         closeModal();
     };
 
+    // Disable technician (deactivates its user)
+    const handleDisableTechnician = async () => {
+
+        if (!selectedTechnician) {
+            return;
+        }
+
+        setErrorMessage(null);
+
+        // TODO: the reason is not saved, the endpoint does not receive it
+        const result = await deactivateUser(selectedTechnician.fk_idUser);
+
+        if (!result.success) {
+            setErrorMessage(result.message);
+            return;
+        }
+
+        const techniciansResult = await getTechnicians();
+
+        if (techniciansResult.success) {
+            setTechnicians(techniciansResult.data);
+        }
+
+        closeModal();
+    };
+
     // Reassign area
     const handleReassignArea = async (areaId: number) => {
 
@@ -408,13 +435,9 @@ function AreaManager() {
             {activeModal === 'addTechnician' && (
                 <AddTechnicianModal
                     onClose={closeModal}
-                    onConfirm={(technicianId, specialty) => {
-                        console.log(
-                            'Nuevo técnico:',
-                            technicianId,
-                            specialty
-                        );
-
+                    onConfirm={() => {
+                        // TODO: there is no endpoint to register a technician
+                        setErrorMessage('Agregar técnicos todavía no está disponible en el backend.');
                         closeModal();
                     }}
                 />
@@ -425,15 +448,7 @@ function AreaManager() {
                 <DisableTechnicianModal
                     technician={selectedTechnician}
                     onClose={closeModal}
-                    onConfirm={(technicianId, reason) => {
-                        console.log(
-                            'Deshabilitar técnico:',
-                            technicianId,
-                            reason
-                        );
-
-                        closeModal();
-                    }}
+                    onConfirm={handleDisableTechnician}
                 />
             )}
 
