@@ -5,6 +5,7 @@ interface AdminSideBarProps {
     onSectionChange: (section: AdminSection) => void;
     departmentsCount: number;
     locationsCount: number;
+    inventoryCount: number;
     userName: string;
     userId: number | null;
 }
@@ -17,12 +18,13 @@ const sections: { id: AdminSection; label: string }[] = [
     { id: 'inventario', label: 'Inventario' }
 ];
 
-function AdminSideBar({ activeSection, onSectionChange, departmentsCount, locationsCount, userName, userId }: AdminSideBarProps) {
+function AdminSideBar({ activeSection, onSectionChange, departmentsCount, locationsCount, inventoryCount, userName, userId }: AdminSideBarProps) {
 
-    // TODO: users and inventory counts need GET /users and GET /inventory
+    // TODO: users count needs GET /users
     const counts: Partial<Record<AdminSection, number>> = {
         departamentos: departmentsCount,
-        ubicaciones: locationsCount
+        ubicaciones: locationsCount,
+        inventario: inventoryCount
     };
 
     return (

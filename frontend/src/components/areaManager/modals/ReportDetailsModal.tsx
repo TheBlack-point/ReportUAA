@@ -74,8 +74,9 @@ function ReportDetailsModal({
                             </span>
 
                             <span>
-                                {report.Location?.name
-                                    ?? 'Ubicación no disponible'}
+                                {report.Location
+                                    ? `${report.Location.building} — ${report.Location.classroom}`
+                                    : 'Ubicación no disponible'}
                             </span>
                         </div>
 

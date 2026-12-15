@@ -29,11 +29,20 @@ function DepartmentsList({ areas, onAdd, onManage }: DepartmentsListProps) {
                         <div className="item-top">
                             <div>
                                 <p className="item-title">{area.name}</p>
-                                {/* TODO: GET /areas does not return the responsible yet */}
                                 <p className="item-meta">
-                                    Responsable: <span className="suave">Pendiente de conexión</span>
+                                    Responsable:{' '}
+                                    {area.responsible ? (
+                                        <b>{area.responsible.name}</b>
+                                    ) : (
+                                        <span className="suave">Sin responsable asignado</span>
+                                    )}
                                 </p>
                             </div>
+                            {area.responsible ? (
+                                <span className="estado exito">Activo</span>
+                            ) : (
+                                <span className="estado pendiente">Pendiente</span>
+                            )}
                         </div>
                         <div className="item-footer">
                             {/* TODO: number of active technicians per area */}
