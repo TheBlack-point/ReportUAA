@@ -1,0 +1,428 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap");
+
+:root {
+  --color-primary: #003374;
+  --color-primary-hover: #002868;
+  --color-text: #131313;
+  --color-text-soft: #575757;
+  --color-bg: #ffffff;
+  --color-surface: #f9f9f9;
+  --color-border: #e0e0e0;
+  --color-inactive: #969696;
+  --color-success: #15803d;
+  --color-warning: #f5af33;
+  --color-warning-text: #b45309;
+  --color-error: #d30640;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  display: block;
+  font-family: "Nunito Sans", system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Main Container */
+
+main.main-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 128px auto 0; /* 96px del header fijo + 32px de espacio */
+  padding: 0 16px 32px;
+}
+
+main.main-container h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.accent-line {
+  width: 64px;
+  height: 3px;
+  background: var(--color-error);
+  margin: 8px auto 32px;
+}
+
+/* Form Layout */
+
+.main-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.row-three-inputs,
+.row-two-inputs {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.row-three-inputs > .input-element,
+.row-two-inputs > .input-element {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.row-three-inputs > .input-element.input-double {
+  flex: 2;
+}
+
+.input-element {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.input-element label {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.input-element input,
+.input-element select,
+.input-element textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 42px;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 8px 16px;
+}
+
+.input-element input[readonly] {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  cursor: default;
+}
+
+.input-element textarea {
+  height: 96px;
+  resize: none;
+}
+
+.input-element ::placeholder {
+  color: var(--color-text-soft);
+}
+
+.input-element select {
+  appearance: none;
+  color: var(--color-text-soft);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-primary) 50%),
+    linear-gradient(135deg, var(--color-primary) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 18px, calc(100% - 16px) 18px;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.input-element input:focus,
+.input-element select:focus,
+.input-element textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Validation States */
+
+.input-element.has-error input,
+.input-element.has-error select,
+.input-element.has-error textarea {
+  border: 2px solid var(--color-error);
+}
+
+.error-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-error);
+  margin-top: 4px;
+}
+
+/* File Input */
+
+.input-element input[type="file"] {
+  height: auto;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+.input-element input[type="file"]::file-selector-button {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-primary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-right: 16px;
+  cursor: pointer;
+}
+
+/* Buttons */
+
+.form-actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  border-radius: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.btn-sm {
+  font-size: 12px;
+  padding: 4px 16px;
+}
+
+.btn-lg {
+  font-size: 16px;
+  padding: 12px 40px;
+}
+
+.btn:disabled {
+  color: var(--color-inactive);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  cursor: not-allowed;
+}
+
+/* Status Badges */
+
+.status-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--color-bg);
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.status-success {
+  color: var(--color-success);
+}
+
+.status-pending {
+  color: var(--color-warning-text);
+}
+
+.status-progress {
+  color: var(--color-primary);
+}
+
+.status-danger {
+  color: var(--color-error);
+}
+
+.status-muted {
+  color: var(--color-text-soft);
+}
+
+/* Error Modal */
+
+.modal-backdrop {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 19, 19, 0.55);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-popup {
+  width: 440px;
+  max-width: calc(100% - 32px);
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border: 3px solid var(--color-error);
+  border-radius: 50%;
+  color: var(--color-error);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 42px;
+}
+
+.modal-popup h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--color-primary);
+}
+
+.modal-popup .accent-line {
+  margin: 8px auto 16px;
+}
+
+.modal-popup p {
+  color: var(--color-text-soft);
+  margin-bottom: 16px;
+}
+
+.modal-popup ul {
+  list-style: none;
+  padding: 16px;
+  margin-bottom: 24px;
+  text-align: left;
+  font-size: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.modal-popup li {
+  padding: 4px 0;
+}
+
+.modal-popup li b {
+  color: var(--color-error);
+}
+
+/* Responsive (Mobile: Single Column) */
+
+@media (max-width: 768px) {
+  header.topbar {
+    width: 100%;
+    max-width: 100%;
+    height: 64px;
+    padding: 0 16px;
+    gap: 8px;
+  }
+
+  header.topbar img {
+    height: 36px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  header.topbar h1 {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  main.main-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 88px 0 0;
+    padding: 0 16px 24px;
+  }
+
+  main.main-container h2 {
+    font-size: 24px;
+  }
+
+  main.main-container .main-form,
+  main.main-container .row-three-inputs,
+  main.main-container .row-two-inputs,
+  main.main-container .input-element {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  main.main-container .row-three-inputs,
+  main.main-container .row-two-inputs {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  main.main-container .row-three-inputs > .input-element,
+  main.main-container .row-three-inputs > .input-element.input-double,
+  main.main-container .row-two-inputs > .input-element {
+    flex: none;
+    width: 100%;
+  }
+
+  main.main-container .input-element input,
+  main.main-container .input-element select,
+  main.main-container .input-element textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  main.main-container .form-actions .btn-lg {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .modal-popup {
+    padding: 24px 20px;
+  }
+}

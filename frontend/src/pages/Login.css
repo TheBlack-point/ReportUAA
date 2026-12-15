@@ -32,17 +32,17 @@ body {
     min-height: 100vh;
 }
 
-
 .login-container {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    width: 33%;
-    min-width: 320px;
-    padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 32px;
 }
 
 
@@ -174,4 +174,49 @@ body {
 .btn-login:disabled {
     background-color: var(--inactive);
     cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  #root {
+    padding-top: 64px;
+  }
+
+  .login-container {
+    width: calc(100% - 32px);
+    margin: 24px auto;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .login-header .logo {
+    width: 64px;
+  }
+
+  .login-header h2 {
+    font-size: 22px;
+  }
+
+  .login-header p {
+    font-size: 13px;
+  }
+
+  .input-group input {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .btn-login {
+    height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-container {
+    width: calc(100% - 24px);
+    padding: 20px 16px;
+  }
+
+  .login-header h2 {
+    font-size: 20px;
+  }
 }
