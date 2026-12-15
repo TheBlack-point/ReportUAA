@@ -176,6 +176,13 @@ main.main-container h2 {
   margin-top: 4px;
 }
 
+.success-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success);
+  margin-top: 4px;
+}
+
 /* File Input */
 
 .input-element input[type="file"] {

@@ -1,4 +1,4 @@
-import { User, Area, Technician } from '../models/index.ts';
+import { User, Area, Technician, Reporter } from '../models/index.ts';
 import { comparePassword } from '../utils/password.util.ts';
 
 export class AuthService {
@@ -58,7 +58,37 @@ export class AuthService {
             name: user.name,
             role: user.role,
             areaId,
-            technicianId
+            technicianId,
+            reporterId: null
+        };
+    }
+
+    // Reporters only use their ID (the network check is done in the route)
+    static async reporterLogin(idUser: number) {
+
+        const user = await User.findByPk(idUser);
+
+        if (!user || !user.isActive || user.role !== 'reporter') {
+            throw new Error('Credenciales incorrectas');
+        }
+
+        const reporter = await Reporter.findOne({
+            where: {
+                fk_idUser: user.idUser
+            }
+        });
+
+        if (!reporter) {
+            throw new Error('Credenciales incorrectas');
+        }
+
+        return {
+            idUser: user.idUser,
+            name: user.name,
+            role: user.role,
+            areaId: null,
+            technicianId: null,
+            reporterId: reporter.idReporter
         };
     }
 }

@@ -31,4 +31,9 @@ export interface Report {
         idArea: number;
         name: string;
     };
+
+    PhotoEvidences?: {
+        idPhoto: number;
+        filePath: string | null;
+    }[];
 }

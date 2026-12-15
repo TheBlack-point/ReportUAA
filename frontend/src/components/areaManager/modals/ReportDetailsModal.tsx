@@ -1,4 +1,5 @@
 import type { Report } from '../../../types/report';
+import EvidencePhotos from '../../EvidencePhotos';
 
 interface ReportDetailsModalProps {
     report: Report;
@@ -144,6 +145,14 @@ function ReportDetailsModal({
                             </span>
 
                             <p>{report.description}</p>
+                        </div>
+
+                        <div className="detail-item detail-full">
+                            <span className="detail-label">
+                                Evidencias
+                            </span>
+
+                            <EvidencePhotos photos={report.PhotoEvidences} />
                         </div>
 
                         <div className="detail-item detail-full">

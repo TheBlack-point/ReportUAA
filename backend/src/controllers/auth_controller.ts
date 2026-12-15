@@ -62,4 +62,46 @@ export class AuthController {
             });
         }
     }
+
+    public async reporterLogin(req: Request, res: Response) {
+        try {
+            const { idUser } = req.body ?? {};
+
+            if (!Number.isInteger(idUser) || idUser <= 0) {
+                return res.status(400).json({ message: 'Invalid credentials format' });
+            }
+
+            const user = await AuthService.reporterLogin(idUser);
+
+            const jwtSecret = process.env.JWT_SECRET;
+
+            if (!jwtSecret) {
+                return res.status(500).json({ message: 'Internal server error' });
+            }
+
+            const token = jwt.sign(
+                {
+                    idUser: user.idUser,
+                    role: user.role
+                },
+                jwtSecret,
+                {
+                    expiresIn: '1h'
+                }
+            );
+
+            return res.status(200).json({
+                message: 'Login successful',
+                token,
+                user
+            });
+
+        } catch (err) {
+            if (err instanceof Error && err.message === 'Credenciales incorrectas') {
+                return res.status(401).json({ message: 'ID de reportante no válido' });
+            }
+
+            return res.status(500).json({ message: 'Internal server error' });
+        }
+    }
 }

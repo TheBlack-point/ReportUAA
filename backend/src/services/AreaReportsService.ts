@@ -1,4 +1,4 @@
-import { Report, Location, Area, Technician, User } from '../models/index.ts';
+import { Report, Location, Area, Technician, User, PhotoEvidence } from '../models/index.ts';
 
 export class AreaReportsService {
     static async getReportsByArea(areaId: number) {
@@ -28,6 +28,10 @@ export class AreaReportsService {
                 {
                     model: Area,
                     attributes: ['idArea', 'name']
+                },
+                {
+                    model: PhotoEvidence,
+                    attributes: ['idPhoto', 'filePath']
                 }
             ]
         });

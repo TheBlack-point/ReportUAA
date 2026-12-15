@@ -1,5 +1,6 @@
 import type { Report } from '../../../types/report';
 import { PriorityTag, StatusBadge } from '../TechnicianBadges';
+import EvidencePhotos from '../../EvidencePhotos';
 
 interface TechnicianDetailsModalProps {
     report: Report;
@@ -52,6 +53,11 @@ function TechnicianDetailsModal({ report, onClose }: TechnicianDetailsModalProps
                     <div>
                         <h4 className="section-heading-sm">Descripción de la Incidencia Reportada</h4>
                         <div className="description-box">{report.description}</div>
+                    </div>
+
+                    <div>
+                        <h4 className="section-heading-sm">Evidencias</h4>
+                        <EvidencePhotos photos={report.PhotoEvidences} />
                     </div>
 
                     <div>
