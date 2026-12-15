@@ -1,0 +1,601 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap");
+
+:root {
+  --primario: #003374;
+  --primario-hover: #002868;
+  --texto: #131313;
+  --texto-suave: #575757;
+  --fondo: #ffffff;
+  --superficie: #f9f9f9;
+  --borde: #e0e0e0;
+  --inactivo: #969696;
+  --exito: #15803d;
+  --advertencia: #f5af33;
+  --advertencia-texto: #b45309;
+  --error: #d30640;
+}
+
+.admin-page {
+  font-family: "Nunito Sans", system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* Shell & Sidebar */
+
+  .app-shell {
+    display: flex;
+    width: 100vw;
+    min-height: calc(100vh - 96px);
+    margin-top: 96px;
+  }
+
+  .app-shell aside.sidebar {
+    position: static;
+    width: 256px;
+    min-height: calc(100vh - 96px);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 16px;
+    background: var(--fondo);
+    color: var(--texto);
+    border-right: 1px solid var(--borde);
+    z-index: 1;
+  }
+
+  .app-shell .sidebar-label {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    color: var(--texto-suave);
+    padding: 0 16px;
+    margin-bottom: 8px;
+  }
+
+  .app-shell .nav-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primario);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .app-shell .nav-item:hover {
+    background: var(--superficie);
+  }
+
+  .app-shell .nav-item.activo {
+    background: var(--primario);
+    color: #ffffff;
+  }
+
+  .app-shell .nav-count {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .app-shell .sidebar-footer {
+    border-top: 1px solid var(--borde);
+    padding: 16px 12px 0;
+  }
+
+  .app-shell .sidebar-user-role {
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--primario);
+    margin-bottom: 2px;
+  }
+
+  .app-shell .sidebar-footer b {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    color: var(--texto);
+  }
+
+  .app-shell .sidebar-footer span:last-child {
+    display: block;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+    word-break: break-word;
+  }
+
+  /* Main Content */
+
+  .app-shell main.main-content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    padding: 32px 48px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-shell .main-content h1 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--primario);
+  }
+
+  .raya {
+    width: 64px;
+    height: 3px;
+    background: var(--error);
+    margin: 8px 0 24px;
+  }
+
+  /* Inputs & Labels */
+
+  .app-shell label,
+  .modal-backdrop label,
+  .etiqueta {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    color: var(--primario);
+    margin-bottom: 4px;
+  }
+
+  .app-shell input,
+  .app-shell select,
+  .app-shell textarea,
+  .modal-backdrop input,
+  .modal-backdrop select,
+  .modal-backdrop textarea {
+    width: 100%;
+    height: 42px;
+    font: inherit;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 8px 16px;
+  }
+
+  .app-shell textarea,
+  .modal-backdrop textarea {
+    height: 96px;
+    resize: none;
+  }
+
+  .app-shell ::placeholder,
+  .modal-backdrop ::placeholder {
+    color: var(--texto-suave);
+  }
+
+  .app-shell select,
+  .modal-backdrop select {
+    appearance: none;
+    color: var(--texto-suave);
+    background-image: linear-gradient(45deg, transparent 50%, var(--primario) 50%),
+      linear-gradient(135deg, var(--primario) 50%, transparent 50%);
+    background-position: calc(100% - 22px) 18px, calc(100% - 16px) 18px;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+
+  .app-shell input:focus,
+  .app-shell select:focus,
+  .app-shell textarea:focus,
+  .modal-backdrop input:focus,
+  .modal-backdrop select:focus,
+  .modal-backdrop textarea:focus {
+    outline: 2px solid var(--primario);
+    outline-offset: 2px;
+  }
+
+  /* Buttons & Badges */
+
+  .btn {
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--primario);
+    cursor: pointer;
+  }
+
+  .btn.principal {
+    background: var(--primario);
+    color: #ffffff;
+  }
+
+  .btn.principal:hover {
+    background: var(--primario-hover);
+  }
+
+  .btn.secundario {
+    background: var(--fondo);
+    color: var(--primario);
+  }
+
+  .btn.chico {
+    font-size: 12px;
+    padding: 4px 16px;
+  }
+
+  .btn.borde-error {
+    color: var(--error);
+    border-color: var(--error);
+  }
+
+  .btn:disabled {
+    color: var(--inactivo);
+    border-color: var(--borde);
+    background: var(--superficie);
+    cursor: not-allowed;
+  }
+
+  .estado {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--fondo);
+    border: 1px solid;
+    border-radius: 4px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .exito {
+    color: var(--exito);
+  }
+
+  .pendiente {
+    color: var(--advertencia-texto);
+  }
+
+  .proceso {
+    color: var(--primario);
+  }
+
+  .peligro {
+    color: var(--error);
+  }
+
+  .suave {
+    color: var(--texto-suave);
+  }
+
+  /* KPIs (Dashboard a pantalla completa) */
+
+  .kpi-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+
+  .kpi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 32px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--texto);
+  }
+
+  .kpi-card strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .kpi-card small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--texto-suave);
+    margin-top: 4px;
+  }
+
+  /* Panels & Table */
+
+  .panel {
+    width: 100%;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .panel-header.simple {
+    align-items: center;
+  }
+
+  .panel h2 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--primario);
+  }
+
+  .panel-header p {
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .toolbar>div {
+    width: 180px;
+  }
+
+  .toolbar .ancho {
+    width: 240px;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .data-table th {
+    background: var(--primario);
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    text-align: left;
+    padding: 8px 16px;
+    white-space: nowrap;
+  }
+
+  .data-table th.text-right {
+    text-align: right;
+  }
+
+  .data-table td {
+    padding: 8px 16px;
+    border-top: 1px solid var(--borde);
+    vertical-align: middle;
+  }
+
+  .data-table tbody tr:nth-child(even) td {
+    background: var(--superficie);
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .celda-titulo {
+    font-weight: 600;
+  }
+
+  .celda-sub {
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .text-right .acciones {
+    justify-content: flex-end;
+  }
+
+  .panel-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 24px;
+    background: var(--superficie);
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  /* Role Badges */
+
+  .rol {
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 4px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .rol.area {
+    color: var(--primario);
+    border-color: var(--primario);
+  }
+
+  /* Lists & Item Cards (Departamentos y Ubicaciones) */
+
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .item-card {
+    width: 100%;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .item-title {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .item-meta {
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--borde);
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+
+  .item-footer a {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    color: var(--primario);
+  }
+
+  /* Modals */
+
+  .fondo-oscuro,
+  .modal-backdrop {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    padding: 16px;
+    background: rgba(19, 19, 19, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    background: var(--fondo);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--texto-suave);
+  }
+
+  .modal-title {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--primario);
+  }
+
+  .modal-box .raya {
+    margin: 8px 0 24px;
+  }
+
+  .modal-campo {
+    margin-bottom: 16px;
+  }
+
+  .modal-fila {
+    display: flex;
+    gap: 16px;
+  }
+
+  .modal-fila>div {
+    flex: 1;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borde);
+  }
+
+  .modal-footer.modal-footer-split {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+}
