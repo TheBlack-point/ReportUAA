@@ -4,6 +4,7 @@ import Header from '../components/Header';
 
 import type { Location } from '../types/location';
 import { getLocations } from '../services/locations';
+import { createReport, uploadEvidence } from '../services/reports';
 
 // Same values as the IssueType enum in the backend (ClassificationService)
 const issueTypes = [
@@ -32,12 +33,16 @@ function NewReport() {
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [message, setMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
 
   const [locations, setLocations] = useState<Location[]>([]);
   const [locationId, setLocationId] = useState('');
   const [elementCode, setElementCode] = useState('');
   const [issueType, setIssueType] = useState('');
   const [description, setDescription] = useState('');
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [fileInputKey, setFileInputKey] = useState(0);
 
   const sessionUser = getSessionUser();
   const today = new Date().toLocaleDateString('es-MX');
@@ -56,15 +61,19 @@ function NewReport() {
     loadLocations();
   }, []);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setMessage(null);
+    setSuccessMessage(null);
 
     const formErrors: string[] = [];
     if (!locationId) formErrors.push('Ubicación: selecciona una ubicación.');
     if (!elementCode.trim()) formErrors.push('Código ítem: es obligatorio.');
     if (!issueType) formErrors.push('Tipo de problema: selecciona una opción.');
     if (!description.trim()) formErrors.push('Descripción: es obligatoria.');
+    if (photos.length > 3) formErrors.push('Evidencia: máximo 3 imágenes.');
+    if (photos.some(photo => !photo.type.startsWith('image/'))) formErrors.push('Evidencia: solo se permiten imágenes.');
+    if (photos.some(photo => photo.size > 5 * 1024 * 1024)) formErrors.push('Evidencia: cada imagen debe pesar máximo 5 MB.');
 
     if (formErrors.length > 0) {
       setErrors(formErrors);
@@ -72,10 +81,39 @@ function NewReport() {
       return;
     }
 
-    // TODO: POST /reports cannot be sent yet:
-    // - the reporter cannot log in, so there is no fk_idReporter
-    // - there is no endpoint to upload the evidence photos
-    setMessage('El envío del reporte todavía no está disponible en el backend.');
+    setSending(true);
+
+    const result = await createReport({
+      elementCode: elementCode.trim(),
+      description: description.trim(),
+      issueType,
+      fk_idLocation: Number(locationId)
+    });
+
+    if (!result.success) {
+      setMessage(result.message);
+      setSending(false);
+      return;
+    }
+
+    const folio = result.data.idReport;
+
+    // The photos are sent after the report exists
+    if (photos.length > 0) {
+      const upload = await uploadEvidence(folio, photos);
+      if (!upload.success) {
+        setMessage(`El reporte #${folio} se generó, pero no se pudieron subir las evidencias: ${upload.message}`);
+      }
+    }
+
+    setSuccessMessage(`Reporte #${folio} generado correctamente.`);
+    setLocationId('');
+    setElementCode('');
+    setIssueType('');
+    setDescription('');
+    setPhotos([]);
+    setFileInputKey(key => key + 1);
+    setSending(false);
   };
 
   return (
@@ -174,20 +212,22 @@ function NewReport() {
 
           <div className="input-element">
             <label htmlFor="evidence">Añadir evidencia (1-3)</label>
-            {/* TODO: there is no endpoint to upload evidence photos yet */}
             <input
+              key={fileInputKey}
               type="file"
               id="evidence"
               accept="image/*"
               multiple
+              onChange={e => setPhotos(Array.from(e.target.files ?? []))}
             />
           </div>
 
           {message && <p className="error-message">{message}</p>}
+          {successMessage && <p className="success-message">{successMessage}</p>}
 
           <div className="form-actions">
-            <button type="submit" className="btn btn-primary btn-lg">
-              Generar reporte
+            <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
+              {sending ? 'Enviando...' : 'Generar reporte'}
             </button>
           </div>
         </form>

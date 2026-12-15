@@ -2,7 +2,6 @@ export interface CreateReportDto {
   elementCode: string;
   description: string;
   issueType: string;
-  fk_idReporter: number;
   fk_idLocation: number;
   inspectionVisit?: boolean;
   notes?: string;
@@ -32,9 +31,6 @@ export const validateCreateReportDto = (data: any): string[] => {
   }
   if (!isText(data.issueType, 100)) {
     errors.push('issueType es obligatorio (máximo 100 caracteres)');
-  }
-  if (!isPositiveInt(data.fk_idReporter)) {
-    errors.push('fk_idReporter debe ser un número entero mayor a 0');
   }
   if (!isPositiveInt(data.fk_idLocation)) {
     errors.push('fk_idLocation debe ser un número entero mayor a 0');

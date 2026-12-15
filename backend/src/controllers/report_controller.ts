@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import fs from 'fs';
 import { Report, Reporter, User, Location, Area, PhotoEvidence, Technician } from '../models/index.ts';
 import type { CreateReportDto } from '../dto/CreateReportDto.ts';
 import { validateCreateReportDto } from '../dto/CreateReportDto.ts';
@@ -13,6 +14,13 @@ import { RoutingService } from '../services/RoutingService.ts';
 import { AreaReportsService } from '../services/AreaReportsService.ts';
 import { ReportTrackingService } from '../services/ReportTrackingService.ts';
 import { NotificationService } from '../services/NotificationService.ts';
+
+// Deletes uploaded files when the request fails
+const removeFiles = (files: Express.Multer.File[]) => {
+  for (const file of files) {
+    fs.unlink(file.path, () => {});
+  }
+};
 
 export class ReportController {
   // Total Report Detail
@@ -76,7 +84,8 @@ export class ReportController {
 
       const data: CreateReportDto = req.body;
 
-      const reporter = await Reporter.findByPk(data.fk_idReporter);
+      // the reporter comes from the session, not from the body
+      const reporter = await Reporter.findOne({ where: { fk_idUser: res.locals.user?.idUser } });
       if (!reporter) {
         return res.status(404).json({ message: 'El usuario no existe' });
       }
@@ -101,7 +110,7 @@ export class ReportController {
         description: data.description,
         issueType: data.issueType,
         priority,
-        fk_idReporter: data.fk_idReporter,
+        fk_idReporter: reporter.idReporter,
         fk_idLocation: data.fk_idLocation,
         fk_idArea: area.idArea,
         inspectionVisit: data.inspectionVisit,
@@ -365,6 +374,49 @@ export class ReportController {
     }catch (error){
       console.error(error);
       return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
+    }
+  }
+
+  // Upload evidence photos (0-3 per report)
+  public async uploadEvidence(req: Request, res: Response){
+    const files = (req.files as Express.Multer.File[] | undefined) ?? [];
+
+    try{
+      const id = Number(req.params['id']);
+      const report = await Report.findByPk(id);
+
+      if(!report){
+        removeFiles(files);
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      // only the reporter who created it can add photos
+      const reporter = await Reporter.findOne({ where: { fk_idUser: res.locals.user?.idUser } });
+      if(!reporter || report.fk_idReporter !== reporter.idReporter){
+        removeFiles(files);
+        return res.status(403).json({ message: 'Acceso denegado' });
+      }
+
+      if(files.length === 0){
+        return res.status(400).json({ message: 'Envía al menos una imagen' });
+      }
+
+      const current = await PhotoEvidence.count({ where: { fk_idReport: id } });
+      if(current + files.length > 3){
+        removeFiles(files);
+        return res.status(400).json({ message: 'Máximo 3 imágenes por reporte' });
+      }
+
+      const photos = [];
+      for(const file of files){
+        photos.push(await PhotoEvidence.create({ filePath: `/uploads/${file.filename}`, fk_idReport: id }));
+      }
+
+      return res.status(201).json({ message: 'Evidencias guardadas', photos });
+    }catch (error){
+      console.error(error);
+      removeFiles(files);
+      return res.status(500).json({ message: 'No se pudieron guardar las evidencias' });
     }
   }
 

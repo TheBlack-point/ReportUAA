@@ -110,6 +110,55 @@ export const startService = async (reportId: number): Promise<ApiResult<string>>
     }
 };
 
+export interface NewReportData {
+    elementCode: string;
+    description: string;
+    issueType: string;
+    fk_idLocation: number;
+}
+
+export const createReport = async (data: NewReportData): Promise<ApiResult<Report>> => {
+    try {
+        const response = await client.post<Report>('/reports', data);
+
+        return {
+            success: true,
+            data: response.data
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
+export const uploadEvidence = async (reportId: number, photos: File[]): Promise<ApiResult<string>> => {
+    try {
+        const formData = new FormData();
+        photos.forEach(photo => formData.append('photos', photo));
+
+        // uploads take longer than the default timeout
+        const response = await client.post<{ message: string }>(
+            `/reports/${reportId}/evidence`,
+            formData,
+            { timeout: 15000 }
+        );
+
+        return {
+            success: true,
+            data: response.data.message
+        };
+
+    } catch (err) {
+        return {
+            success: false,
+            message: getApiErrorMessage(err)
+        };
+    }
+};
+
 export const resolveReport = async (reportId: number): Promise<ApiResult<string>> => {
     try {
         const response = await client.patch<{ message: string }>(

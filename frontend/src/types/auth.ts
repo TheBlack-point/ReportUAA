@@ -9,6 +9,7 @@ export interface AuthUser {
     role: 'admin' | 'areaManager' | 'technician' | 'reporter';
     areaId: number | null;
     technicianId: number | null;
+    reporterId?: number | null;
 }
 
 export interface LoginResponse {
