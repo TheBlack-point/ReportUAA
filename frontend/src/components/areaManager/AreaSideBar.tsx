@@ -1,3 +1,5 @@
+import LogoutButton from '../LogoutButton';
+
 interface AreaSideBarProps {
     activeSection: string;
     onSectionChange: (section: string) => void;
@@ -71,6 +73,8 @@ function AreaSideBar({activeSection, onSectionChange, userName}: AreaSideBarProp
                     </div>
 
                 </div>
+
+                <LogoutButton variant="dark" />
             </div>
         </aside>
     );

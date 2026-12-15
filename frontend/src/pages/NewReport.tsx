@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import './NewReport.css';
 import Header from '../components/Header';
+import LogoutButton from '../components/LogoutButton';
 
 import type { Location } from '../types/location';
 import { getLocations } from '../services/locations';
@@ -121,6 +122,10 @@ function NewReport() {
       <Header />
 
       <main className="main-container">
+        <div className="logout-row">
+          <LogoutButton />
+        </div>
+
         <h2>Nuevo reporte</h2>
         <div className="accent-line"></div>
 

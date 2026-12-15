@@ -1,3 +1,5 @@
+import LogoutButton from '../LogoutButton';
+
 export type AdminSection = 'dashboard' | 'usuarios' | 'departamentos' | 'ubicaciones' | 'inventario';
 
 interface AdminSideBarProps {
@@ -51,9 +53,13 @@ function AdminSideBar({ activeSection, onSectionChange, departmentsCount, locati
             </nav>
 
             <div className="sidebar-footer">
-                <span className="sidebar-user-role">Administrador</span>
-                <b>{userName}</b>
-                {userId !== null && <span>ID: {userId}</span>}
+                <div>
+                    <span className="sidebar-user-role">Administrador</span>
+                    <b>{userName}</b>
+                    {userId !== null && <span>ID: {userId}</span>}
+                </div>
+
+                <LogoutButton />
             </div>
         </aside>
     );
