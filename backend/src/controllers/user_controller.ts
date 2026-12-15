@@ -6,7 +6,7 @@ export class UserController {
         try {
             const userId = Number(req.params.id);
             await UserManagementService.activateUser(userId);
-            res.status(200).json({message: 'User succesfully activated'});
+            res.status(200).json({message: 'Usuario activado con éxito'});
         } catch(err) {
             if(err instanceof Error) {
                 return res.status(404).json({message: err.message});
@@ -20,7 +20,7 @@ export class UserController {
         try {
             const userId = Number(req.params.id);
             await UserManagementService.deactivateUser(userId);
-            res.status(200).json({message: 'User succesfully deactivated'});
+            res.status(200).json({message: 'Usuario desactivado con éxito'});
         } catch(err) {
             if(err instanceof Error) {
                 return res.status(404).json({message: err.message});

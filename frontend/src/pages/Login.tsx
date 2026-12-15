@@ -41,15 +41,15 @@ function Login() {
         switch (user.role) {
 
             case 'areaManager':
-                navigate('/area-manager');
+                navigate('/ad-reportuaa/area-manager');
                 break;
 
             case 'technician':
-                navigate('/technician');
+                navigate('/ad-reportuaa/technician');
                 break;
 
             case 'admin':
-                navigate('/admin');
+                navigate('/ad-reportuaa/admin');
                 break;
 
             default:

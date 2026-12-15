@@ -8,7 +8,7 @@ interface IUser extends Model {
   name: string;
   email: string;
   password: string;
-  role: 'admin' | 'areaManager' | 'technician' | 'reporter';
+  role: 'reporter' | 'admin' | 'areaManager' | 'technician';
   isActive: boolean;
 }
 
@@ -36,10 +36,10 @@ const User = sequelize.define<IUser>(
     },
     role: {
         type: DataTypes.ENUM(
+            'reporter', 
             'admin',
             'areaManager',
-            'technician',
-            'reporter'
+            'technician'
         ),
         allowNull: false,
     },

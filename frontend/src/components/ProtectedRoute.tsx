@@ -5,10 +5,10 @@ type Role = 'admin' | 'areaManager' | 'technician' | 'reporter';
 
 // Page of each role after login
 const homeByRole: Record<Role, string> = {
-    admin: '/admin',
-    areaManager: '/area-manager',
-    technician: '/technician',
-    reporter: '/report/new'
+    admin: '/ad-reportuaa/admin',
+    areaManager: '/ad-reportuaa/area-manager',
+    technician: '/ad-reportuaa/technician',
+    reporter: '/reportuaa/report/new'
 };
 
 const getSessionRole = (): Role | null => {
@@ -33,7 +33,7 @@ function ProtectedRoute({ roles, children }: ProtectedRouteProps) {
     const role = getSessionRole();
 
     if (!role) {
-        return <Navigate to={roles.includes('reporter') ? '/' : '/login'} replace />;
+        return <Navigate to={roles.includes('reporter') ? '/reportuaa' : '/ad-reportuaa/login'} replace />;
     }
 
     if (!roles.includes(role)) {
