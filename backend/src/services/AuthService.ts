@@ -1,4 +1,4 @@
-import { User, Area } from '../models/index.ts';
+import { User, Area, Technician } from '../models/index.ts';
 import { comparePassword } from '../utils/password.util.ts';
 
 export class AuthService {
@@ -37,11 +37,28 @@ export class AuthService {
             areaId = area.idArea;
         }
 
+        let technicianId: number | null = null;
+
+        if (user.role === 'technician') {
+            const technician = await Technician.findOne({
+                where: {
+                    fk_idUser: user.idUser
+                }
+            });
+
+            if (!technician) {
+                throw new Error('El usuario no tiene un técnico asociado');
+            }
+
+            technicianId = technician.idTechnician;
+        }
+
         return {
             idUser: user.idUser,
             name: user.name,
             role: user.role,
-            areaId
+            areaId,
+            technicianId
         };
     }
 }
