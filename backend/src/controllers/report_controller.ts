@@ -10,6 +10,7 @@ import { ClassificationService } from '../services/ClassificationService.ts';
 import { AssignmentService } from '../services/AssignmentService.ts';
 import { RoutingService } from '../services/RoutingService.ts';
 import { AreaReportsService } from '../services/AreaReportsService.ts';
+import { ReportTrackingService } from '../services/ReportTrackingService.ts';
 
 export class ReportController {
   // Total Report Detail
@@ -150,6 +151,7 @@ export class ReportController {
       return res.status(500).json({ message: 'Error al obtener el detalle del reporte', error });
     }
   }
+
   //US-005: route report to responsible department
   public async routeReport(req: Request, res: Response){
     try{
@@ -358,6 +360,27 @@ export class ReportController {
     }catch (error){
       console.error(error);
       return res.status(500).json({ message: 'No se pudo iniciar el servicio' });
+    }
+  }
+
+  // US-008: View Report Progress and Observations
+  public async getReportProgress(req: Request, res: Response) {
+    try {
+      const id = Number(req.params['id']);
+      if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ message: 'ID de reporte inválido' });
+      }
+
+      const progress = await ReportTrackingService.getReportProgress(id);
+
+      if (!progress) {
+        return res.status(404).json({ message: 'Reporte no encontrado' });
+      }
+
+      return res.status(200).json(progress);
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ message: 'Error al consultar el progreso del reporte' });
     }
   }
 }

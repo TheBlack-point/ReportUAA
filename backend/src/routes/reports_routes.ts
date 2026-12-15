@@ -9,8 +9,9 @@ export class ReportsRoutes {
 
         router.get('/:id', reportController.getReportById);
         router.get('/:id/status', reportController.getReportStatus);
+        router.get('/:id/progress', auth, reportController.getReportProgress);
         router.get('/user/:userId', reportController.getReportsByUserId);
-        router.get('/area/:areaId', auth, reportController.getReportsByArea)
+        router.get('/area/:areaId', auth, reportController.getReportsByArea);
         router.patch('/:id/route', reportController.routeReport);
         router.get('/:id/details', reportController.getReportDetails);
         router.post('/', reportController.createReport);
@@ -18,8 +19,8 @@ export class ReportsRoutes {
         router.patch('/:id/observations', reportController.registerObservation);
         router.patch('/:id/technician', reportController.reassignTechnician);
         router.patch('/:id/area', auth, reportController.reassignArea);
-
         router.patch('/:id/service', reportController.startService);
+
         return router;
     }
 }
